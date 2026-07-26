@@ -1,0 +1,21 @@
+services:
+  backend:
+    image: officedata-backendend:latest
+    container_name: flask_app
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      MYSQL_HOST: officedatadb.c5ogaa84a7d3.ap-south-1.rds.amazonaws.com
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: abdul2003
+      MYSQL_DB: officedatadb
+
+  frontend:
+    image: officedata-frontend:latest
+    container_name: react_app
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
